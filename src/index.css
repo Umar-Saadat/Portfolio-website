@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-argon-bg: #080B0D;
+  --color-argon-surface: #101619;
+  --color-argon-card: #121A1D;
+  --color-argon-lime: #B6FF4A;
+  --color-argon-cyan: #35D6C3;
+  --color-argon-text: #F5F7F5;
+  --color-argon-muted: #929C9A;
+  --color-argon-border: rgba(255, 255, 255, 0.09);
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080B0D;
+    color: #F5F7F5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #080B0D;
+    color: #F5F7F5;
+    overflow-x: clip;
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B6FF4A;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes argon-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-argon-marquee {
+  animation: argon-marquee 34s linear infinite;
+}
+
+.animate-argon-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Portrait edge mask so any studio photo or transparent PNG integrates cleanly into #080B0D */
+.portrait-cutout-mask {
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Subtle architectural grid background */
+.argon-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080B0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1C272C;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2C3D44;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-argon-marquee {
+    animation: none;
+  }
+}
